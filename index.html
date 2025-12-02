@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /> <!--Week 02 – HTML structure-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!--Week 02 – Mobile friendly-->
+  <title>Memory Matching Game</title>
+  <link rel="stylesheet" href="style.css" /> <!--Week 02 – External CSS -->
+</head>
+<body>
+
+  <!--Week 02 – Heading and semantic layout -->
+  <h1>🧠 Memory Card Game</h1>
+
+  <!--Week 02 – Dynamic content via span -->
+  <div id="stats">
+    Moves: <span id="moveCounter">0</span> | Best Score: <span id="bestScore">–</span>
+  </div>
+
+  <!--Week 04 – Game container (grid applied via CSS) -->
+  <div id="game-board"></div>
+
+  <!--Week 02 – Button element -->
+  <button id="resetBtn">Restart Game</button>
+
+  <!--Week 04 + Week 09 – Modal for game win -->
+  <div id="winModal" class="hidden">
+    <div class="modal-content">
+      <h2>🎉 You won!</h2>
+      <p id="finalScore">Moves: 0</p>
+      <p id="quoteText"></p> <!--Week 10 – Quote output -->
+      <button id="playAgainBtn">Play Again</button>
+    </div>
+  </div>
+
+  <!--Week 02 – External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+
