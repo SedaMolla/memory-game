@@ -1,40 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /> <!--Week 02 – HTML structure-->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!--Week 02 – Mobile friendly-->
-  <title>Memory Matching Game</title>
-  <link rel="stylesheet" href="style.css" /> <!--Week 02 – External CSS -->
+  <meta charset="UTF-8" /> <!--This makes sure all letters and emojis show correctly-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!--This helps the page look good on phones and small screens-->
+  <title>Memory Matching Game</title> <!--This is the page title, It appears in the browser tab-->
+  <link rel="stylesheet" href="style.css" /> <!--This connects our CSS file, It gives style to the page -->
 </head>
 <body>
 
-  <!--Week 02 – Heading and semantic layout -->
+  <!--Heading-This is the main title of the page -->
   <h1>🧠 Memory Card Game</h1>
 
-  <!--Week 02 – Dynamic content via span -->
+  <!--This shows how many moves the player made, and their best score. -->
   <div id="stats">
+    <!--The <span> tags help us update these numbers with JavaScript-->
     Moves: <span id="moveCounter">0</span> | Best Score: <span id="bestScore">–</span>
-  </div>
+  </div> 
 
-  <!--Week 04 – Game container (grid applied via CSS) -->
+  <!--This is the game board. The cards will appear here.We create and add the cards using JavaScript-->
   <div id="game-board"></div>
 
-  <!--Week 02 – Button element -->
+  <!--This is a button to restart the game -->
   <button id="resetBtn">Restart Game</button>
 
-  <!--Week 04 + Week 09 – Modal for game win -->
+  <!--This part is hidden at first. It only shows when you win the game -->
   <div id="winModal" class="hidden">
     <div class="modal-content">
       <h2>🎉 You won!</h2>
       <p id="finalScore">Moves: 0</p>
-      <p id="quoteText"></p> <!--Week 10 – Quote output -->
-      <button id="playAgainBtn">Play Again</button>
+      <p id="quoteText"></p> <!--It shows your final moves and a motivational quote -->
+      <button id="playAgainBtn">Play Again</button> <!--You can click ‘Play Again’ to restart the game-->
     </div>
   </div>
 
-  <!--Week 02 – External JavaScript -->
+  <!--This line connects our JavaScript file -->
   <script src="script.js"></script>
 </body>
 </html>
 
-
+<!--This HTML file builds the structure of the game.-->

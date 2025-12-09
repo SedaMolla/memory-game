@@ -1,35 +1,45 @@
-// ✅ Week 02 – DOM Element Selection
+// DOM Element Selection//
+// I selected the game board where the cards will appear.
 const gameBoard = document.getElementById("game-board");
+
+// These show the current move count and best score.
 const moveCounter = document.getElementById("moveCounter");
 const bestScoreDisplay = document.getElementById("bestScore");
+
+// These are parts of the win message and restart buttons
 const resetBtn = document.getElementById("resetBtn");
 const winModal = document.getElementById("winModal");
 const finalScore = document.getElementById("finalScore");
 const playAgainBtn = document.getElementById("playAgainBtn");
 const quoteText = document.getElementById("quoteText");
 
-// ✅ Week 07 – Arrays
+// Arrays
+// I use an array with 6 symbols. I duplicate them to make 12 cards
 const symbols = ["🍎", "🍌", "🚗", "🎲", "🎨", "🐶"];
 let cards = [...symbols, ...symbols]; // duplicate for 12 total
 
-// ✅ Week 03 – Variables
+// Variables
+// These variables track the game: selected cards, moves, and matched pairs
 let firstCard = null;
 let isBoardLocked = false;
 let moves = 0;
 let matchedPairs = 0;
 
-// ✅ Week 08 – Shuffle with sorting
+// Shuffle
+//This function mixes the cards in random order.
 function shuffle(array) {
   return array.sort(() => Math.random() - 0.5);
 }
 
-// ✅ Week 09 – localStorage + DOM Manipulation
+// Load Best Score from localStorage + DOM Manipulation
+//I load the best score from the browser. If there is no score, I show a dash
 function loadBestScore() {
   const best = localStorage.getItem("bestScore");
   bestScoreDisplay.textContent = best ? best : "–";
 }
 
-// ✅ Week 04 – DOM Creation + Initialization
+// Start Game Setup-DOM Creation + Initialization
+//This function starts or restarts the game.It clears the board and sets everything to zero
 function startGame() {
   gameBoard.innerHTML = "";
   moves = 0;
@@ -41,46 +51,46 @@ function startGame() {
   winModal.classList.remove("active");
 
   loadBestScore();
-
+  // I shuffle the cards before adding them
   const shuffled = shuffle([...cards]);
 
-  // ✅ Week 04 – Create and insert cards into DOM
+  // For each symbol, I create a new card and put it in the board. 
   shuffled.forEach(symbol => {
     const card = document.createElement("div");
     card.classList.add("card");
-    card.dataset.symbol = symbol; // ✅ Week 09 – dataset usage
+    card.dataset.symbol = symbol; //dataset usage
     card.textContent = "";
 
-    // ✅ Week 05 – Event Listener
+    //Event Listener
     card.addEventListener("click", () => handleCardClick(card));
     gameBoard.appendChild(card);
   });
 }
 
-// ✅ Week 06 – Conditional Logic and State Control
+// Card Click Logic – Conditional Logic and State Control
+//This function runs when a player clicks a card.It checks if the card can be flipped
 function handleCardClick(card) {
   if (
     isBoardLocked ||
     card.classList.contains("flip") ||
     card === firstCard
   ) return;
-
+  // The card flips and shows the emoji
   card.classList.add("flip");
   card.textContent = card.dataset.symbol;
-
+  // If this is the first card, I save it and wait for the second.
   if (!firstCard) {
     firstCard = card;
     return;
   }
-
   isBoardLocked = true;
   moves++;
   moveCounter.textContent = moves;
-
+  //If both cards match, I count it as a pair
   if (firstCard.dataset.symbol === card.dataset.symbol) {
-    matchedPairs++;
+    matchedPairs++; //If all pairs are found, the player wins!
 
-    // ✅ Week 05 – Event Removal
+    // Remove Click After Match-Event Removal-I remove the click function so matched cards can’t be clicked again.
     firstCard.removeEventListener("click", handleCardClick);
     card.removeEventListener("click", handleCardClick);
 
@@ -92,8 +102,8 @@ function handleCardClick(card) {
         finalScore.textContent = `Moves: ${moves}`;
         winModal.classList.add("active");
 
-        checkBestScore(moves); // ✅ Week 09 – localStorage update
-        getRandomQuote();      // ✅ Week 10 – Fetch API with fallback
+        checkBestScore(moves); // localStorage update
+        getRandomQuote();      // Fetch API with fallback
       }, 400);
     }
   } else {
@@ -110,7 +120,7 @@ function handleCardClick(card) {
   }
 }
 
-// ✅ Week 09 – Save & compare best score
+// Save New Best Score-This checks if the new score is better than the best score. If yes, it saves it.
 function checkBestScore(currentScore) {
   const best = localStorage.getItem("bestScore");
   if (!best || currentScore < parseInt(best)) {
@@ -119,7 +129,7 @@ function checkBestScore(currentScore) {
   }
 }
 
-// ✅ Week 10 – Fetch API with random fallback quotes
+// Motivational quote-This gets a random motivational quote from the internet
 function getRandomQuote() {
   fetch("https://type.fit/api/quotes")
     .then(res => res.json())
@@ -128,7 +138,7 @@ function getRandomQuote() {
       quoteText.textContent = `"${random.text}" — ${random.author || "Unknown"}`;
     })
     .catch(() => {
-      // ✅ Random motivational fallback quotes
+      // If the internet does not work, I use local backup messages.
       const fallbackQuotes = [
         "You did a great job!",
         "You're amazing. Keep going!",
@@ -143,7 +153,10 @@ function getRandomQuote() {
     });
 }
 
-// ✅ Week 05 – Event Listeners
+// Event Listeners
+// These run the game when the page loads or when buttons are clicked
 resetBtn.addEventListener("click", startGame);
 playAgainBtn.addEventListener("click", startGame);
-window.addEventListener("load", startGame); // ✅ Week 04 – Init on load
+window.addEventListener("load", startGame); // Init on load
+
+//So this JavaScript file controls the logic of the game: flipping cards, counting moves, saving best score, and showing quotes.

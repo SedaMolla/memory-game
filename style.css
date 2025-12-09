@@ -1,77 +1,149 @@
-/* Week 02 – Reset */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
+/* Reset & Box-This resets all default spacing from the browser. Everything starts clean.Box-sizing makes sizing easier to control */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* This sets the font, background color, and text alignment. */
 body {
-  font-family: Arial;           /* Week 02 – Typography */
-  background: #f0f0f0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #f7f8fa, #d3dce6);
   text-align: center;
-  padding: 20px;
+  padding: 30px;
+  color: #222;
 }
 
-h1 { margin-bottom: 15px; }
+/* The title is big and centered. I used flexbox for spacing */
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+/* This part shows move count and best score. I made the text slightly larger */
+#stats {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+}
 
-#stats { font-size: 1.2rem; margin-bottom: 10px; }
-
-/* Week 02 – CSS Grid */
+/* Grid-The board uses a grid layout with 4 columns.I added padding, rounded corners, and a light shadow. */
 #game-board {
   display: grid;
-  grid-template-columns: repeat(4, 100px);
-  gap: 12px;
+  grid-template-columns: repeat(5, 100px);
+  gap: 14px;
   justify-content: center;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  margin: 0 auto 30px;
 }
 
-/* Week 04 – Styling .card dynamically */
+/* Each card is a square. It has a emoji inside.I use flexbox to center the emoji. And it grows when you hover */
 .card {
-  width: 100px; height: 100px;
-  background: #444; color: white;
-  font-size: 2rem;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 10px; cursor: pointer;
-  transition: 0.3s;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(145deg, #3f3f3f, #4e4e4e);
+  color: transparent;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
-
-/* Week 04 – Flip styling */
+/* This makes the card grow slightly when the user hovers. */
+.card:hover {
+  transform: scale(1.05);
+}
+/* When the card is flipped, it turns white and shows the emoji */
 .card.flip {
-  background: white;
-  color: black;
+  background: #fff;
+  color: #222;
+  transform: scale(1.05);
   border: 2px solid #ccc;
 }
 
-/* Week 04 – Buttons */
-#resetBtn, .modal-content button {
-  margin-top: 20px;
-  padding: 10px 20px;
-  background: #444; color: white;
-  border: none; border-radius: 6px;
+/* Both buttons have the same style. They are dark, bold, and rounded */
+#resetBtn,
+.modal-content button {
+  background-color: #333;
+  color: #fff;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+/* On hover, the button becomes darker */
+#resetBtn:hover,
+.modal-content button:hover {
+  background-color: #111;
+}
+/* This adds space above the reset button */
+#resetBtn {
+  margin-top: 10px;
 }
 
-/* Week 06 – Game states */
-.hidden { display: none; }
-
-#winModal {
-  position: fixed; top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.75);
+/* Modal (Win message)This class hides elements by default */
+.hidden {
   display: none;
-  justify-content: center;
+}
+/* This is the dark overlay that shows when you win the game.It covers the full screen and centers the message. */
+#winModal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: none;
   align-items: center;
+  justify-content: center;
+  z-index: 1000;
 }
-
-#winModal.active { display: flex; }
-
+/* When the game ends, this class makes the win message visible */
+#winModal.active {
+  display: flex;
+}
+/* This is the white box in the center of the win message.It has padding and a soft shadow */
 .modal-content {
-  background: white;
+  background: #fff;
   padding: 30px;
-  border-radius: 12px;
-  width: 260px;
+  border-radius: 14px;
   text-align: center;
+  width: 280px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
-
+/* The title inside the modal is big and has space below it. */
+.modal-content h2 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+/* This shows the motivational quote at the end. */
 #quoteText {
   font-size: 0.95rem;
   font-style: italic;
   color: #444;
-  margin-bottom: 15px;
+  margin: 12px 0 20px;
 }
+/* Default grid for larger screens */
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  gap: 14px;
+}
+
+/* Grid layout for smaller screens (max-width: 600px) */
+@media (max-width: 600px) {
+  #game-board {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* This CSS file controls how everything looks. It makes the game clean, modern, and easy to play */
